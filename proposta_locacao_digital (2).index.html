@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta de Locação — Mudloc</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0F2744;
+    --blue:   #1A4B8C;
+    --mid:    #2E6EC0;
+    --sky:    #4A9FE8;
+    --pale:   #EBF4FF;
+    --gold:   #C8972A;
+    --light:  #F7FAFF;
+    --border: #C8D9EF;
+    --text:   #1A2E45;
+    --muted:  #6B7F96;
+    --white:  #FFFFFF;
+    --red:    #C0392B;
+    --green:  #1B7A4A;
+    --radius: 10px;
+    --shadow: 0 2px 16px rgba(15,39,68,.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #E8F0FB;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 28px 20px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(255,255,255,.03) 18px,
+      rgba(255,255,255,.03) 36px
+    );
+  }
+  .site-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    color: #fff;
+    letter-spacing: .02em;
+    position: relative;
+  }
+  .site-header p {
+    font-size: .82rem;
+    color: #89B4E8;
+    margin-top: 6px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .badge-strip {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .badge {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: .72rem;
+    color: #C5D9F1;
+    letter-spacing: .08em;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--navy);
+    padding: 0 20px 18px;
+  }
+  .progress-track {
+    background: rgba(255,255,255,.15);
+    border-radius: 4px;
+    height: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sky), var(--gold));
+    border-radius: 4px;
+    width: 0%;
+    transition: width .5s ease;
+  }
+  .progress-label {
+    font-size: .7rem;
+    color: #89B4E8;
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+
+  /* ── CODE + DATE STRIP ── */
+  .meta-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0 0;
+  }
+  .meta-card {
+    background: var(--white);
+    border: 2px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+  }
+  .meta-card label {
+    display: block;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .meta-card input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid var(--border);
+    background: transparent;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    padding: 4px 0;
+    outline: none;
+    font-weight: 500;
+  }
+  .meta-card input:focus { border-color: var(--blue); }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-top: 18px;
+    overflow: hidden;
+  }
+  .section-head {
+    background: var(--blue);
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-num {
+    width: 28px; height: 28px;
+    background: rgba(255,255,255,.18);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .section-head h2 {
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .section-body {
+    padding: 20px 20px 24px;
+  }
+
+  /* ── FIELD GROUPS ── */
+  .row {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .row-2 { grid-template-columns: 1fr 1fr; }
+  .row-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .row-full { grid-template-columns: 1fr; }
+
+  @media (max-width: 520px) {
+    .row-2, .row-3 { grid-template-columns: 1fr; }
+    .meta-strip { grid-template-columns: 1fr; }
+  }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: .92rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--light);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    width: 100%;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(46,110,192,.12);
+    background: #fff;
+  }
+  .field textarea { resize: vertical; min-height: 64px; }
+  .field select { cursor: pointer; }
+
+  /* ── VALORES TABLE ── */
+  .valores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .valor-card {
+    background: var(--pale);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .valor-card label {
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .valor-card input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid var(--border);
+    background: transparent;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    color: var(--text);
+    padding: 2px 0;
+    outline: none;
+  }
+  .valor-card input:focus { border-color: var(--blue); }
+
+  .consumos-note {
+    font-size: .78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--pale);
+    border-left: 3px solid var(--sky);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* ── TAXAS ── */
+  .taxas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  @media (max-width: 400px) { .taxas-grid { grid-template-columns: 1fr; } }
+  .taxa-card {
+    background: var(--pale);
+    border: 2px solid var(--blue);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .taxa-card label {
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--blue); display: block; margin-bottom: 8px;
+  }
+  .taxa-card input {
+    width: 100%; border: none;
+    border-bottom: 2px solid var(--border);
+    background: transparent; font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; color: var(--text);
+    padding: 4px 0; outline: none;
+  }
+  .taxa-card input:focus { border-color: var(--blue); }
+
+  /* ── CLÁUSULAS ── */
+  .clausulas { display: flex; flex-direction: column; gap: 10px; }
+  .clausula {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--light);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    user-select: none;
+  }
+  .clausula:hover { border-color: var(--blue); background: var(--pale); }
+  .clausula.checked { border-color: var(--green); background: #F0FBF4; }
+  .clausula input[type="checkbox"] { display: none; }
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    transition: all .2s;
+    margin-top: 1px;
+  }
+  .clausula.checked .check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .check-box svg { display: none; }
+  .clausula.checked .check-box svg { display: block; }
+  .clausula p {
+    font-size: .82rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .clausula strong { color: var(--navy); }
+  .must-read {
+    font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); margin-top: 8px; font-weight: 600;
+  }
+
+  /* ── ASSINATURAS ── */
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 600px) { .sig-grid { grid-template-columns: 1fr; } }
+  .sig-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .sig-card-head {
+    background: var(--navy);
+    padding: 8px 14px;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #fff;
+    text-align: center;
+  }
+  .sig-card-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sig-field { display: flex; flex-direction: column; gap: 4px; }
+  .sig-field label {
+    font-size: .64rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sig-field input {
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: transparent;
+    font-size: .88rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text); padding: 4px 0; outline: none;
+  }
+  .sig-field input:focus { border-color: var(--blue); }
+  .sig-canvas-wrap {
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #FAFCFF;
+    position: relative;
+  }
+  .sig-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 90px;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .sig-hint {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .72rem; color: #B0BEC5; pointer-events: none;
+    font-style: italic;
+  }
+  .clear-sig {
+    align-self: flex-end;
+    font-size: .68rem; color: var(--muted);
+    background: none; border: none;
+    cursor: pointer; text-decoration: underline;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .clear-sig:hover { color: var(--red); }
+
+  /* ── LOCALIDADE ── */
+  .local-bar {
+    text-align: center;
+    font-size: .84rem;
+    color: var(--muted);
+    padding: 16px 0 4px;
+    font-style: italic;
+  }
+
+  /* ── ACTIONS ── */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+    padding-bottom: 10px;
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 24px;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: transform .15s, box-shadow .15s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(15,39,68,.3);
+  }
+  .btn-primary:hover { box-shadow: 0 6px 22px rgba(15,39,68,.4); }
+  .btn-whatsapp {
+    background: #25D366;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(37,211,102,.3);
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--navy); color: #fff;
+    padding: 12px 22px; border-radius: 50px;
+    font-size: .84rem; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap; z-index: 999;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── REQUIRED STAR ── */
+  .req { color: var(--red); }
+
+  /* ── DATE SEPARATOR ── */
+  .date-sep {
+    font-size: .8rem; color: var(--muted);
+    text-align: center; margin: 10px 0 -4px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .date-sep::before, .date-sep::after {
+    content: ''; flex: 1;
+    height: 1px; background: var(--border);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="site-header">
+  <h1>Proposta de Locação</h1>
+  <p>Mudloc Negócios Imobiliários — Indaiatuba / SP</p>
+  <div class="badge-strip">
+    <span class="badge">📱 Preencha pelo celular</span>
+    <span class="badge">💻 Ou pelo computador</span>
+    <span class="badge">📤 Envie sem imprimir</span>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0% preenchido</div>
+</div>
+
+<div class="wrapper">
+
+  <!-- META -->
+  <div class="meta-strip">
+    <div class="meta-card">
+      <label>Código Mudloc</label>
+      <input type="text" id="codigo" placeholder="Ex: MUD-0001" oninput="updateProgress()">
+    </div>
+    <div class="meta-card">
+      <label>Data</label>
+      <input type="date" id="data_prop" oninput="updateProgress()">
+    </div>
+  </div>
+
+  <!-- 1. PROPONENTE -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <h2>Dados do Proponente (Locatário)</h2>
+    </div>
+    <div class="section-body">
+      <div class="row row-full">
+        <div class="field"><label>Nome Completo <span class="req">*</span></label>
+          <input type="text" id="nome" placeholder="Nome completo do proponente" oninput="updateProgress()"></div>
+      </div>
+      <div class="row row-3">
+        <div class="field"><label>CPF <span class="req">*</span></label>
+          <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this);updateProgress()"></div>
+        <div class="field"><label>RG</label>
+          <input type="text" id="rg" placeholder="00.000.000-0"></div>
+        <div class="field"><label>Data de Nascimento</label>
+          <input type="date" id="nascimento"></div>
+      </div>
+      <div class="row row-2">
+        <div class="field"><label>Profissão <span class="req">*</span></label>
+          <input type="text" id="profissao" placeholder="Ex: Engenheiro" oninput="updateProgress()"></div>
+        <div class="field"><label>Estado Civil</label>
+          <select id="estado_civil">
+            <option value="">Selecione...</option>
+            <option>Solteiro(a)</option><option>Casado(a)</option>
+            <option>Divorciado(a)</option><option>Viúvo(a)</option>
+            <option>União Estável</option>
+          </select>
+        </div>
+      </div>
+      <div class="row row-full">
+        <div class="field"><label>Endereço Completo <span class="req">*</span></label>
+          <input type="text" id="endereco_prop" placeholder="Rua, N°, Complemento, Bairro, Cidade, CEP" oninput="updateProgress()"></div>
+      </div>
+      <div class="row row-2">
+        <div class="field"><label>Telefone / Celular <span class="req">*</span></label>
+          <input type="tel" id="telefone" placeholder="(19) 90000-0000" oninput="maskPhone(this);updateProgress()"></div>
+        <div class="field"><label>E-mail <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="email@exemplo.com" oninput="updateProgress()"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. IMÓVEL -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <h2>Imóvel Visitado</h2>
+    </div>
+    <div class="section-body">
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px;font-style:italic">
+        Visitou(aram) através do Corretor:
+      </p>
+      <div class="row row-2">
+        <div class="field"><label>Nome do Corretor <span class="req">*</span></label>
+          <input type="text" id="corretor_nome" placeholder="Nome completo" oninput="updateProgress()"></div>
+        <div class="field"><label>CRECI N°</label>
+          <input type="text" id="corretor_creci" placeholder="000000-F"></div>
+      </div>
+      <div class="row row-full">
+        <div class="field"><label>Endereço Completo do Imóvel <span class="req">*</span></label>
+          <input type="text" id="imovel_end" placeholder="Rua, N°, Complemento, Bairro, Cidade, CEP" oninput="updateProgress()"></div>
+      </div>
+      <div class="row row-3">
+        <div class="field"><label>Finalidade</label>
+          <select id="finalidade" onchange="toggleAtividade()">
+            <option value="">Selecione...</option>
+            <option>Residencial</option>
+            <option>Comercial</option>
+            <option>Industrial</option>
+            <option>Misto</option>
+          </select>
+        </div>
+        <div class="field" id="atividade_wrap" style="display:none">
+          <label>Ramo de Atividade</label>
+          <input type="text" id="atividade" placeholder="Ex: Loja de roupas">
+        </div>
+        <div class="field"><label>Quantas pessoas residirão</label>
+          <input type="number" id="pessoas" placeholder="Ex: 3" min="0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. VALORES -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <h2>Valores Propostos</h2>
+    </div>
+    <div class="section-body">
+      <div class="valores-grid">
+        <div class="valor-card">
+          <label>Aluguel (R$)</label>
+          <input type="text" id="v_aluguel" placeholder="0,00" oninput="maskMoney(this)">
+        </div>
+        <div class="valor-card">
+          <label>Condomínio (R$)</label>
+          <input type="text" id="v_cond" placeholder="0,00" oninput="maskMoney(this)">
+        </div>
+        <div class="valor-card">
+          <label>IPTU (R$)</label>
+          <input type="text" id="v_iptu" placeholder="0,00" oninput="maskMoney(this)">
+        </div>
+        <div class="valor-card">
+          <label>Seguro Incêndio (R$)</label>
+          <input type="text" id="v_seguro" placeholder="0,00" oninput="maskMoney(this)">
+        </div>
+        <div class="valor-card">
+          <label>Outros (R$)</label>
+          <input type="text" id="v_outros" placeholder="0,00" oninput="maskMoney(this)">
+        </div>
+      </div>
+      <p class="consumos-note">Além dos consumos de água, energia elétrica e gás, que serão de responsabilidade do Locatário.</p>
+      <div class="row row-full" style="margin-top:16px">
+        <div class="field"><label>Garantia Oferecida</label>
+          <select id="garantia">
+            <option value="">Selecione...</option>
+            <option>Fiador</option>
+            <option>Seguro Fiança</option>
+            <option>Título de Capitalização</option>
+            <option>Depósito Caução</option>
+            <option>Outra</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CONDIÇÕES COMERCIAIS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <h2>Condições de Locação — Aceite do Locador</h2>
+    </div>
+    <div class="section-body">
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px;">
+        O Locador concorda com as condições de locação e comerciais abaixo:
+      </p>
+      <div class="taxas-grid">
+        <div class="taxa-card">
+          <label>Taxa de Intermediação</label>
+          <input type="text" id="tx_inter" placeholder="Ex: 1 mês de aluguel">
+        </div>
+        <div class="taxa-card">
+          <label>Taxa de Administração</label>
+          <input type="text" id="tx_adm" placeholder="Ex: 10% ao mês">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. DECLARAÇÕES -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <h2>Declarações e Ciência do Proponente</h2>
+    </div>
+    <div class="section-body">
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px;">
+        O Proponente declara ter tomado conhecimento das condições abaixo.<br>
+        <strong style="color:var(--navy)">Toque em cada item para confirmar a leitura:</strong>
+      </p>
+      <div class="clausulas" id="clausulas">
+
+        <label class="clausula" onclick="toggleClausula(this)">
+          <input type="checkbox">
+          <div class="check-box">
+            <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+              <path d="M1 5L4.5 8.5L12 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>Apresentada a proposta, o imóvel será <strong>reservado para o Proponente</strong>, porém continuará a ser apresentado a outros interessados.</p>
+        </label>
+
+        <label class="clausula" onclick="toggleClausula(this)">
+          <input type="checkbox">
+          <div class="check-box">
+            <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+              <path d="M1 5L4.5 8.5L12 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>O Proponente tem <strong>1 (um) dia</strong> a partir do aceite da proposta pelo Proprietário, para apresentar os documentos necessários conforme checklist a ser enviado pelo corretor. Se não cumprido o prazo, será caracterizada a desistência e o imóvel liberado, ensejando o cancelamento desta proposta, sem qualquer responsabilidade da <strong>Mudloc Negócios Imobiliários</strong>.</p>
+        </label>
+
+        <label class="clausula" onclick="toggleClausula(this)">
+          <input type="checkbox">
+          <div class="check-box">
+            <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+              <path d="M1 5L4.5 8.5L12 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>A relação da <strong>documentação necessária</strong> para o contrato, bem como a minuta do mesmo, encontra-se à disposição para serem examinados antecipadamente.</p>
+        </label>
+
+        <label class="clausula" onclick="toggleClausula(this)">
+          <input type="checkbox">
+          <div class="check-box">
+            <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+              <path d="M1 5L4.5 8.5L12 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>O início do Contrato de Locação será de <strong>3 (três) dias úteis</strong> após a análise documental. O vencimento do boleto de aluguel será todo <strong>dia 8 (oito)</strong> de cada mês, sendo a cobrança proporcional no primeiro período.</p>
+        </label>
+
+        <label class="clausula" onclick="toggleClausula(this)">
+          <input type="checkbox">
+          <div class="check-box">
+            <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+              <path d="M1 5L4.5 8.5L12 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>O Proponente tomou conhecimento sobre a obrigatoriedade do <strong>seguro contra incêndio e vendaval</strong>, sendo que a primeira parcela deverá ser quitada no ato da assinatura do Contrato, assim como as taxas do mês de entrada, Condomínio e IPTU, se for o caso.</p>
+        </label>
+
+        <label class="clausula" onclick="toggleClausula(this)">
+          <input type="checkbox">
+          <div class="check-box">
+            <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+              <path d="M1 5L4.5 8.5L12 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>O Proponente tomou conhecimento que a verificação e <strong>adaptação da voltagem de energia</strong> do imóvel para o seu uso deverão ser feitas por ele, correndo por sua conta os custos dessa adaptação. Em Indaiatuba há possibilidades de voltagens <strong>127V e 220V</strong>.</p>
+        </label>
+
+      </div>
+      <p class="must-read">☝ Confirme todos os itens antes de enviar</p>
+    </div>
+  </div>
+
+  <!-- 6. ASSINATURAS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">6</div>
+      <h2>Assinaturas</h2>
+    </div>
+    <div class="section-body">
+
+      <div class="date-sep">
+        <span>Indaiatuba, <input type="date" id="data_assin" style="border:none;background:transparent;font-style:italic;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.8rem;outline:none"></span>
+      </div>
+
+      <div class="sig-grid" style="margin-top:18px">
+
+        <!-- Proponente -->
+        <div class="sig-card">
+          <div class="sig-card-head">Proponente / Locatário</div>
+          <div class="sig-card-body">
+            <div class="sig-canvas-wrap">
+              <canvas id="sig0" height="90"></canvas>
+              <div class="sig-hint" id="hint0">✍ Assine aqui</div>
+            </div>
+            <button class="clear-sig" onclick="clearSig(0)">Limpar assinatura</button>
+            <div class="sig-field"><label>Nome</label><input type="text" id="sig0_nome" placeholder="Nome completo"></div>
+            <div class="sig-field"><label>CPF</label><input type="text" id="sig0_cpf" placeholder="000.000.000-00" oninput="maskCPF(this)"></div>
+          </div>
+        </div>
+
+        <!-- Locador -->
+        <div class="sig-card">
+          <div class="sig-card-head">Proprietário / Locador</div>
+          <div class="sig-card-body">
+            <div class="sig-canvas-wrap">
+              <canvas id="sig1" height="90"></canvas>
+              <div class="sig-hint" id="hint1">✍ Assine aqui</div>
+            </div>
+            <button class="clear-sig" onclick="clearSig(1)">Limpar assinatura</button>
+            <div class="sig-field"><label>Nome</label><input type="text" id="sig1_nome" placeholder="Nome completo"></div>
+            <div class="sig-field"><label>CPF / CNPJ</label><input type="text" id="sig1_cpf" placeholder="000.000.000-00"></div>
+          </div>
+        </div>
+
+        <!-- Corretor -->
+        <div class="sig-card">
+          <div class="sig-card-head">Corretor Responsável</div>
+          <div class="sig-card-body">
+            <div class="sig-canvas-wrap">
+              <canvas id="sig2" height="90"></canvas>
+              <div class="sig-hint" id="hint2">✍ Assine aqui</div>
+            </div>
+            <button class="clear-sig" onclick="clearSig(2)">Limpar assinatura</button>
+            <div class="sig-field"><label>Nome</label><input type="text" id="sig2_nome" placeholder="Nome completo"></div>
+            <div class="sig-field"><label>CRECI</label><input type="text" id="sig2_creci" placeholder="000000-F"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- AÇÕES -->
+  <div class="actions">
+    <button class="btn btn-primary" onclick="gerarResumo()">
+      📋 Gerar Resumo da Proposta
+    </button>
+    <button class="btn btn-whatsapp" onclick="enviarWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Enviar pelo WhatsApp
+    </button>
+    <button class="btn btn-outline" onclick="window.print()">
+      🖨 Imprimir / Salvar PDF
+    </button>
+  </div>
+
+</div><!-- /wrapper -->
+
+<!-- MODAL RESUMO -->
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;overflow-y:auto;padding:20px;">
+  <div style="background:#fff;border-radius:14px;max-width:680px;margin:0 auto;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <div style="background:var(--navy);padding:20px 24px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:#fff">Resumo da Proposta</span>
+      <button onclick="closeModal()" style="background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;line-height:1">×</button>
+    </div>
+    <div id="modalBody" style="padding:24px;font-size:.85rem;line-height:1.7;color:var(--text)"></div>
+    <div style="padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-whatsapp" style="flex:1;font-size:.82rem;padding:12px" onclick="enviarWhatsApp()">
+        📲 Enviar no WhatsApp
+      </button>
+      <button class="btn btn-outline" style="flex:1;font-size:.82rem;padding:12px" onclick="copiarResumo()">
+        📋 Copiar texto
+      </button>
+      <button class="btn btn-primary" style="flex:1;font-size:.82rem;padding:12px" onclick="window.print()">
+        🖨 Imprimir
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── PROGRESS ──────────────────────────────────────────────────────────────
+const required_ids = ['nome','cpf','profissao','endereco_prop','telefone','email','corretor_nome','imovel_end'];
+
+function updateProgress() {
+  const total = required_ids.length;
+  let filled = required_ids.filter(id => {
+    const el = document.getElementById(id);
+    return el && el.value.trim().length > 0;
+  }).length;
+  const pct = Math.round((filled / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '% preenchido';
+}
+
+// ── MASKS ─────────────────────────────────────────────────────────────────
+function maskCPF(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,11);
+  if(v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/,'$1.$2.$3-$4');
+  else if(v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{0,3})/,'$1.$2.$3');
+  else if(v.length > 3) v = v.replace(/(\d{3})(\d{0,3})/,'$1.$2');
+  el.value = v;
+}
+function maskPhone(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,11);
+  if(v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3');
+  else if(v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+  else if(v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
+  el.value = v;
+}
+function maskMoney(el) {
+  let v = el.value.replace(/\D/g,'');
+  if(!v) { el.value = ''; return; }
+  v = (parseInt(v)/100).toFixed(2);
+  el.value = v.replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+}
+
+// ── TOGGLES ───────────────────────────────────────────────────────────────
+function toggleAtividade() {
+  const fin = document.getElementById('finalidade').value;
+  const wrap = document.getElementById('atividade_wrap');
+  wrap.style.display = (fin === 'Comercial' || fin === 'Industrial' || fin === 'Misto') ? 'flex' : 'none';
+}
+
+function toggleClausula(el) {
+  el.classList.toggle('checked');
+  const cb = el.querySelector('input[type="checkbox"]');
+  if(cb) cb.checked = el.classList.contains('checked');
+}
+
+// ── SIGNATURE PADS ────────────────────────────────────────────────────────
+const sigPads = [null, null, null];
+const sigDrawn = [false, false, false];
+
+function initCanvas(idx) {
+  const canvas = document.getElementById('sig' + idx);
+  const hint   = document.getElementById('hint' + idx);
+  const ctx    = canvas.getContext('2d');
+  let drawing  = false;
+  let lastX = 0, lastY = 0;
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width  = rect.width  * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.strokeStyle = '#1A3A5C';
+    ctx.lineWidth   = 2;
+    ctx.lineCap     = 'round';
+    ctx.lineJoin    = 'round';
+  }
+  resize();
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const src  = e.touches ? e.touches[0] : e;
+    return [src.clientX - rect.left, src.clientY - rect.top];
+  }
+  function start(e) {
+    e.preventDefault(); drawing = true;
+    [lastX, lastY] = getPos(e);
+    hint.style.opacity = '0';
+    sigDrawn[idx] = true;
+  }
+  function move(e) {
+    if(!drawing) return; e.preventDefault();
+    const [x, y] = getPos(e);
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(x, y); ctx.stroke();
+    [lastX, lastY] = [x, y];
+  }
+  function end() { drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  canvas.addEventListener('mouseup',   end);
+  canvas.addEventListener('mouseleave',end);
+  canvas.addEventListener('touchstart',start, {passive:false});
+  canvas.addEventListener('touchmove', move,  {passive:false});
+  canvas.addEventListener('touchend',  end);
+
+  sigPads[idx] = { ctx, canvas };
+  window.addEventListener('resize', resize);
+}
+
+function clearSig(idx) {
+  const { ctx, canvas } = sigPads[idx];
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width * dpr, rect.height * dpr);
+  document.getElementById('hint' + idx).style.opacity = '1';
+  sigDrawn[idx] = false;
+}
+
+window.addEventListener('load', () => {
+  initCanvas(0); initCanvas(1); initCanvas(2);
+  // set today's date
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('data_prop').value  = today;
+  document.getElementById('data_assin').value = today;
+  updateProgress();
+});
+
+// ── RESUMO ────────────────────────────────────────────────────────────────
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+function selText(id) {
+  const el = document.getElementById(id);
+  return el ? el.options[el.selectedIndex]?.text || '' : '';
+}
+
+function buildText() {
+  const lines = [];
+  lines.push('🏢 *PROPOSTA DE LOCAÇÃO — MUDLOC*');
+  lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+  if(val('codigo')) lines.push(`📌 Código: ${val('codigo')}`);
+  lines.push(`📅 Data: ${formatDate(val('data_prop'))}`);
+  lines.push('');
+
+  lines.push('👤 *PROPONENTE*');
+  if(val('nome'))          lines.push(`Nome: ${val('nome')}`);
+  if(val('cpf'))           lines.push(`CPF: ${val('cpf')}`);
+  if(val('rg'))            lines.push(`RG: ${val('rg')}`);
+  if(val('profissao'))     lines.push(`Profissão: ${val('profissao')}`);
+  if(selText('estado_civil')) lines.push(`Estado Civil: ${selText('estado_civil')}`);
+  if(val('endereco_prop')) lines.push(`Endereço: ${val('endereco_prop')}`);
+  if(val('telefone'))      lines.push(`Tel: ${val('telefone')}`);
+  if(val('email'))         lines.push(`E-mail: ${val('email')}`);
+  lines.push('');
+
+  lines.push('🏠 *IMÓVEL VISITADO*');
+  if(val('corretor_nome')) lines.push(`Corretor: ${val('corretor_nome')} | CRECI: ${val('corretor_creci') || '—'}`);
+  if(val('imovel_end'))    lines.push(`Endereço: ${val('imovel_end')}`);
+  const fin = selText('finalidade');
+  if(fin) lines.push(`Finalidade: ${fin}${val('atividade') ? ' — ' + val('atividade') : ''}`);
+  if(val('pessoas'))       lines.push(`Pessoas residindo: ${val('pessoas')}`);
+  lines.push('');
+
+  lines.push('💰 *VALORES PROPOSTOS*');
+  if(val('v_aluguel'))  lines.push(`Aluguel: R$ ${val('v_aluguel')}`);
+  if(val('v_cond'))     lines.push(`Condomínio: R$ ${val('v_cond')}`);
+  if(val('v_iptu'))     lines.push(`IPTU: R$ ${val('v_iptu')}`);
+  if(val('v_seguro'))   lines.push(`Seguro Incêndio: R$ ${val('v_seguro')}`);
+  if(val('v_outros'))   lines.push(`Outros: R$ ${val('v_outros')}`);
+  const gar = selText('garantia');
+  if(gar) lines.push(`Garantia: ${gar}`);
+  lines.push('Consumos de água, energia e gás por conta do Locatário.');
+  lines.push('');
+
+  lines.push('📋 *CONDIÇÕES COMERCIAIS*');
+  if(val('tx_inter')) lines.push(`Tx. Intermediação: ${val('tx_inter')}`);
+  if(val('tx_adm'))   lines.push(`Tx. Administração: ${val('tx_adm')}`);
+  lines.push('');
+
+  const checked = document.querySelectorAll('.clausula.checked').length;
+  const total   = document.querySelectorAll('.clausula').length;
+  lines.push(`✅ Cláusulas lidas e aceitas: ${checked}/${total}`);
+  lines.push('');
+
+  lines.push('✍️ *ASSINANTES*');
+  if(val('sig0_nome')) lines.push(`Proponente: ${val('sig0_nome')} | CPF: ${val('sig0_cpf') || '—'}`);
+  if(val('sig1_nome')) lines.push(`Locador: ${val('sig1_nome')} | CPF/CNPJ: ${val('sig1_cpf') || '—'}`);
+  if(val('sig2_nome')) lines.push(`Corretor: ${val('sig2_nome')} | CRECI: ${val('sig2_creci') || '—'}`);
+  lines.push('');
+  lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+  lines.push('_Mudloc Negócios Imobiliários — Indaiatuba/SP_');
+  return lines.join('\n');
+}
+
+function formatDate(d) {
+  if(!d) return '—';
+  const [y,m,day] = d.split('-');
+  return `${day}/${m}/${y}`;
+}
+
+function gerarResumo() {
+  const text = buildText();
+  const html = text
+    .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
+    .replace(/_(.*?)_/g, '<em>$1</em>')
+    .replace(/━+/g, '<hr style="border:none;border-top:1px solid #ddd;margin:8px 0">')
+    .replace(/\n/g, '<br>');
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modal').style.display = 'block';
+}
+
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+
+function copiarResumo() {
+  navigator.clipboard.writeText(buildText()).then(() => showToast('✓ Texto copiado!'));
+}
+
+function enviarWhatsApp() {
+  const text = buildText();
+  const url  = 'https://wa.me/?text=' + encodeURIComponent(text);
+  window.open(url, '_blank');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// close modal on backdrop click
+document.getElementById('modal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+
+// ── PRINT STYLES ──────────────────────────────────────────────────────────
+const printStyle = document.createElement('style');
+printStyle.textContent = `
+  @media print {
+    body { background: #fff; }
+    .site-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sig-card-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .actions, .progress-wrap, #modal { display: none !important; }
+    .section { box-shadow: none; border: 1px solid #ccc; }
+  }
+`;
+document.head.appendChild(printStyle);
+</script>
+</body>
+</html>
